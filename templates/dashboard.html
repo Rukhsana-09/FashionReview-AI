@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FashionReview AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="app-body">
+
+<div class="app-layout">
+
+    <aside class="app-sidebar">
+        <a href="/dashboard" class="brand">FashionReview <span>AI.</span></a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <a href="/dashboard" class="app-nav active">▦ Dashboard</a>
+        <a href="/analyzer" class="app-nav">✦ Analyze Review</a>
+        <a href="/history" class="app-nav">◷ Review History</a>
+        <a href="/download-report" class="app-nav">↓ Download Report</a>
+
+        <div class="sidebar-profile">
+            <div class="avatar">{{ session.user_name[0]|upper }}</div>
+            <div>
+                <strong>{{ session.user_name }}</strong>
+                <small>Personal Workspace</small>
+            </div>
+        </div>
+
+        <a href="/logout" class="logout-link">↪ Logout</a>
+    </aside>
+
+    <main class="app-main">
+
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL WORKSPACE</p>
+                <h1>Welcome back, {{ session.user_name }}!</h1>
+                <p>Here's what's happening with your reviews.</p>
+            </div>
+            <div class="header-avatar">{{ session.user_name[0]|upper }}</div>
+        </header>
+
+        <section class="dashboard-banner">
+            <div>
+                <span>✦ SMART REVIEW INTELLIGENCE</span>
+                <h2>Understand every customer voice.</h2>
+                <p>Analyze customer feedback and discover meaningful insights.</p>
+                <a href="/analyzer">Start Analyzing →</a>
+            </div>
+            <div class="banner-symbol">✧</div>
+        </section>
+
+        <h2 class="section-title">Your Analysis Overview</h2>
+
+        <section class="dashboard-stats">
+
+            <div class="dashboard-stat">
+                <span>Total Analyzed</span>
+                <h2>{{ total }}</h2>
+                <small>Your processed reviews</small>
+            </div>
+
+            <div class="dashboard-stat">
+                <span>Positive Reviews</span>
+                <h2 class="green">{{ positive }}</h2>
+                <small>Positive sentiment</small>
+            </div>
+
+            <div class="dashboard-stat">
+                <span>Neutral Reviews</span>
+                <h2 class="orange">{{ neutral }}</h2>
+                <small>Neutral sentiment</small>
+            </div>
+
+            <div class="dashboard-stat">
+                <span>Negative Reviews</span>
+                <h2 class="red">{{ negative }}</h2>
+                <small>Negative sentiment</small>
+            </div>
+
+        </section>
+
+        <section class="dashboard-bottom">
+
+            <div class="recent-panel">
+                <div class="panel-heading">
+                    <h3>Recent Reviews</h3>
+                    <a href="/history">View All →</a>
+                </div>
+
+                {% if recent_reviews %}
+                    {% for review in recent_reviews %}
+                    <div class="recent-review">
+                        <div>
+                            <p>{{ review.review_text[:65] }}{% if review.review_text|length > 65 %}...{% endif %}</p>
+                            <small>{{ review.created_at }}</small>
+                        </div>
+                        <span class="sentiment-pill {{ review.sentiment|lower }}">
+                            {{ review.sentiment }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="empty-state">No reviews analyzed yet. Start with your first review!</p>
+                {% endif %}
+            </div>
+
+            <div class="quick-panel">
+                <h3>Quick Actions</h3>
+
+                <a href="/analyzer" class="quick-action">
+                    <span>✦</span>
+                    <div>
+                        <strong>Analyze a Review</strong>
+                        <small>Predict customer sentiment</small>
+                    </div>
+                </a>
+
+                <a href="/history" class="quick-action">
+                    <span>◷</span>
+                    <div>
+                        <strong>Review History</strong>
+                        <small>Explore previous analyses</small>
+                    </div>
+                </a>
+
+                <a href="/download-report" class="quick-action">
+                    <span>↓</span>
+                    <div>
+                        <strong>Export Report</strong>
+                        <small>Download your CSV file</small>
+                    </div>
+                </a>
+            </div>
+
+        </section>
+
+        <footer class="app-footer">
+            FashionReview AI © 2026 · Created by Rukhsana Naaz
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

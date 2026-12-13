@@ -1,0 +1,138 @@
+<a href="#about" class="login-link">About Us</a>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionReview AI | Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="welcome-body">
+
+<nav class="welcome-nav">
+    <a href="/" class="brand">FashionReview <span>AI.</span></a>
+
+    <div class="nav-actions">
+        <a href="{{ url_for('login') }}" class="login-link">Login</a>
+        <a href="{{ url_for('signup') }}" class="signup-btn">Get Started</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-tag">✦ INTELLIGENT FASHION INSIGHTS</div>
+
+        <h1>Every Review Has<br>
+            A <span>Story To Tell.</span>
+        </h1>
+
+        <p>
+            Discover what customers really think about fashion.
+            Analyze clothing reviews with the power of Artificial
+            Intelligence and Machine Learning.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('signup') }}" class="hero-primary">
+                Create Free Account →
+            </a>
+
+            <a href="{{ url_for('login') }}" class="hero-secondary">
+                Already a member? Login
+            </a>
+        </div>
+
+        <div class="hero-features">
+            <div><strong>AI</strong><small>Smart Analysis</small></div>
+            <div><strong>3</strong><small>Sentiment Types</small></div>
+            <div><strong>24/7</strong><small>Available Anytime</small></div>
+        </div>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="visual-circle"></div>
+
+        <div class="visual-card main-visual-card">
+            <div class="visual-top">
+                <span>✦ Review Analysis</span>
+                <span class="live-dot">● LIVE</span>
+            </div>
+
+            <p class="visual-review">
+                "Absolutely love this dress! The fabric is soft,
+                comfortable and beautiful."
+            </p>
+
+            <div class="visual-result">
+                <div>
+                    <span class="result-emoji">♡</span>
+                    <div>
+                        <strong>Positive</strong>
+                        <small>Sentiment detected</small>
+                    </div>
+                </div>
+                <strong>96%</strong>
+            </div>
+
+            <div class="progress-line">
+                <div></div>
+            </div>
+        </div>
+
+        <div class="floating-note">
+            <span>✦</span> Powered by Machine Learning
+        </div>
+    </div>
+</section>
+
+<section class="about-section" id="about">
+
+    <p class="hero-tag">ABOUT THE PROJECT</p>
+
+    <h2>Making Fashion Feedback <span>Smarter.</span></h2>
+
+    <p class="about-description">
+        FashionReview AI is an intelligent review analysis platform
+        designed to understand customer opinions about women's clothing.
+        Using Machine Learning and Natural Language Processing,
+        it classifies customer reviews into Positive, Negative and Neutral
+        sentiments.
+    </p>
+
+    <div class="about-cards">
+
+        <div class="about-card">
+            <h3>01. Review Analysis</h3>
+            <p>Understand customer feedback through automated sentiment prediction.</p>
+        </div>
+
+        <div class="about-card">
+            <h3>02. Smart Insights</h3>
+            <p>Discover customer satisfaction trends and common review patterns.</p>
+        </div>
+
+        <div class="about-card">
+            <h3>03. Review Management</h3>
+            <p>Save, search and manage your analyzed reviews in one place.</p>
+        </div>
+
+    </div>
+
+    <div class="creator-card">
+        <p class="hero-tag">MEET THE CREATOR</p>
+        <h4>Rukhsana Naaz</h4>
+        <a href="mailto:rukhsananaaz5685@gmail.com">
+            rukhsananaaz5686@gmail.com
+        </a>
+    </div>
+
+</section>
+
+<footer class="welcome-footer">
+    © 2026 FashionReview AI. Smart insights for smarter fashion.
+</footer>
+
+</body>
+</html>

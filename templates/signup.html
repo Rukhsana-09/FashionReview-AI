@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | FashionReview AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="auth-body">
+
+<div class="auth-layout">
+
+    <div class="auth-brand-panel">
+        <a href="/" class="brand">FashionReview <span>AI.</span></a>
+
+        <div class="auth-brand-content">
+            <p class="hero-tag">YOUR FASHION INSIGHTS START HERE</p>
+            <h1>Turn customer<br>voices into <span>insights.</span></h1>
+            <p>Join FashionReview AI and discover the power of intelligent review analysis.</p>
+        </div>
+
+        <small>© 2026 FashionReview AI</small>
+    </div>
+
+    <div class="auth-form-panel">
+        <div class="auth-form">
+
+            <a href="/" class="back-link">← Back to home</a>
+
+            <p class="eyebrow">GET STARTED</p>
+            <h2>Create your account</h2>
+            <p class="auth-subtitle">Start analyzing customer reviews today.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('signup') }}">
+
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your full name" required>
+
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="you@example.com" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Minimum 8 characters" minlength="8" required>
+
+                <label>Confirm Password</label>
+                <input type="password" name="confirm_password" placeholder="Enter password again" minlength="8" required>
+
+                <button type="submit" class="auth-submit">Create Account →</button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{{ url_for('login') }}">Login</a>
+            </p>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

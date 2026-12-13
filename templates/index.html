@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionReview AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h2>Fashion<span>AI.</span></h2>
+
+        <p class="menu-title">MENU</p>
+
+        <a href="/" class="nav-link active">Dashboard</a>
+        <a href="/history" class="nav-link">Review History</a>
+
+        <div class="sidebar-bottom">
+            <p>AI-Powered Review Analysis</p>
+            <small>FashionReview AI v1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your sentiment analysis workspace.</p>
+            </div>
+            <div class="profile">FA</div>
+        </header>
+
+        <section class="welcome-card">
+            <div>
+                <p class="eyebrow">SMART SENTIMENT ANALYSIS</p>
+                <h2>Understand what customers feel.</h2>
+                <p>Analyze women's clothing reviews using Machine Learning.</p>
+                <a href="#analyzer" class="primary-button">Analyze a Review</a>
+            </div>
+            <div class="welcome-icon">✦</div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Reviews</p>
+                <h2>22,641</h2>
+                <span>Dataset records</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Positive Reviews</p>
+                <h2>17,448</h2>
+                <span class="positive-text">Positive sentiment</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Neutral Reviews</p>
+                <h2>2,823</h2>
+                <span>Neutral sentiment</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Negative Reviews</p>
+                <h2>2,370</h2>
+                <span class="negative-text">Negative sentiment</span>
+            </div>
+
+        </section>
+
+        <section class="analyzer-card" id="analyzer">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">AI REVIEW ANALYZER</p>
+                    <h2>Analyze Customer Review</h2>
+                    <p>Enter a review to predict its sentiment.</p>
+                </div>
+                <span class="ai-tag">✦ AI Powered</span>
+            </div>
+
+            <form action="/analyze" method="POST">
+
+                <label for="review">Your Review</label>
+
+                <textarea
+                    id="review"
+                    name="review"
+                    placeholder="Example: This dress is beautiful, comfortable and amazing..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="primary-button">
+                    Analyze Sentiment →
+                </button>
+
+            </form>
+
+            {% if error %}
+                <p class="error-message">{{ error }}</p>
+            {% endif %}
+
+            {% if sentiment %}
+            <div class="result-card">
+                <p>ANALYSIS RESULT</p>
+                <h2>{{ sentiment }}</h2>
+                <p>Model confidence: {{ confidence }}%</p>
+                <p>{{ review }}</p>
+            </div>
+            {% endif %}
+
+        </section>
+
+        <footer>
+            FashionReview AI · Machine Learning Project · 2026
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
